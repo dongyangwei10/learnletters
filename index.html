@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>字母发音学习</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a" aria-hidden="true"></div>
+    <div class="bg-shape shape-b" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Alphabet Practice</p>
+        <h1>26个字母随机学习卡</h1>
+        <p class="subtitle">每张卡片包含字母、字母发音和播放按钮。</p>
+      </header>
+
+      <section class="recognition-panel" aria-label="语音识别">
+        <p class="recognition-label">发音练习：按住按钮说出字母名称</p>
+        <button id="recordBtn" class="btn btn-record" type="button" disabled>
+          加载模型中…
+        </button>
+        <div id="recognitionResult" class="recognition-result" aria-live="polite"></div>
+      </section>
+
+      <section class="controls" aria-label="学习控制">
+        <button id="shuffleBtn" class="btn btn-primary" type="button">打乱顺序，重新显示</button>
+        <button id="toggleLetterPronBtn" class="btn" type="button">隐藏字母的发音</button>
+        <button id="toggleLetterCaseBtn" class="btn" type="button">切换为小写字母</button>
+      </section>
+
+      <section id="letterGrid" class="letter-grid" aria-live="polite"></section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/ort.min.js"></script>
+    <script src="recognition.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
